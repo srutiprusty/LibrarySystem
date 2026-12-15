@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 dotenv.config();
+import db from "./config/db.js";
 
 const app = express();
 app.use(cors());
