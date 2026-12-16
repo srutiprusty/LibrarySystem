@@ -1,0 +1,57 @@
+<div class="page">
+  <header>
+    <h2 [class]="embedded() ? 'text-2xl' : 'title'">Active loans</h2>
+    <p class="muted">{{ loans().length }} books out</p>
+  </header>
+  @if (message()) {
+    <p class="ok" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="err" role="alert">{{ error() }}</p>
+  }
+  @if (loading()) {
+    <p class="muted">Loading active loans...</p>
+  } @else {
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Borrowed</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (loan of loans(); track loan.id) {
+            <tr>
+              <td data-label="Book">
+                {{ loan.bookTitle }}
+                @if (loan.bookAuthor) {
+                  , {{ loan.bookAuthor }}
+                }
+              </td>
+              <td data-label="Member">{{ loan.memberName || 'Member' }}</td>
+              <td data-label="Borrowed">{{ loan.borrowedAt | date: 'mediumDate' }}</td>
+              <td data-label="Due">{{ loan.dueDate | date: 'mediumDate' }}</td>
+              <td data-label="Status">
+                <span [class]="loan.isOverdue ? 'late' : 'badge'">{{
+                  loan.isOverdue ? 'Overdue' : 'Active'
+                }}</span>
+              </td>
+              <td data-label="Action">
+                <button class="btn-alt" (click)="returnBook(loan)">Return</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6">No active loans.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
