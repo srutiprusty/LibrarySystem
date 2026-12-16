@@ -1,0 +1,44 @@
+<div class="page">
+  <header>
+    <h2 class="title">Explore books</h2>
+    <p class="muted">Find your next favourite read.</p>
+  </header>
+  <input
+    type="search"
+    class="input md:max-w-md"
+    placeholder="🔍 Search by title or author"
+    aria-label="Search books"
+    [ngModel]="search()"
+    (ngModelChange)="onSearchChange($event)"
+  />
+  @if (message()) {
+    <p class="ok" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="err" role="alert">{{ error() }}</p>
+  }
+  @if (loading() && !books().length) {
+    <p class="muted">Loading books...</p>
+  } @else {
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      @for (book of books(); track book.id) {
+        <article class="card p-5 flex flex-col border-l-8 border-l-forest">
+          <h3 class="text-xl">{{ book.title }}</h3>
+          <p class="muted mb-5">{{ book.author }}</p>
+          <div class="mt-auto flex items-center justify-between gap-3">
+            <span [class]="book.availableCopies > 0 ? 'badge' : 'late'"
+              >{{ book.availableCopies }} of {{ book.totalCopies }} available</span
+            >
+            <button class="btn" [disabled]="book.availableCopies <= 0" (click)="borrow(book)">
+              {{ book.availableCopies > 0 ? 'Borrow' : 'Unavailable' }}
+            </button>
+          </div>
+        </article>
+      } @empty {
+        @if (!error()) {
+          <p class="muted col-span-full">No books found. Try another title or author.</p>
+        }
+      }
+    </div>
+  }
+</div>

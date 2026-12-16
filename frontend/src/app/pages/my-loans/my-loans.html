@@ -1,0 +1,38 @@
+<div class="page">
+  <header>
+    <h2 class="title">My loans</h2>
+    <p class="muted">Books you have borrowed.</p>
+  </header>
+  @if (message()) {
+    <p class="ok" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="err" role="alert">{{ error() }}</p>
+  }
+  @if (loading()) {
+    <p class="muted">Loading your loans...</p>
+  } @else {
+    @for (loan of loans(); track loan.id) {
+      <article class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xl">{{ loan.bookTitle }}</h3>
+          @if (loan.bookAuthor) {
+            <p class="muted">{{ loan.bookAuthor }}</p>
+          }
+          <p class="my-2">
+            Borrowed {{ loan.borrowedAt | date: 'mediumDate' }}, due
+            {{ loan.dueDate | date: 'mediumDate' }}
+          </p>
+          <span [class]="loan.isOverdue ? 'late' : 'badge'">{{
+            loan.isOverdue ? 'Overdue' : 'Active'
+          }}</span>
+        </div>
+        <button class="btn" (click)="returnBook(loan)">Return book</button>
+      </article>
+    } @empty {
+      @if (!error()) {
+        <p class="card p-8 text-center muted">You have no books on loan.</p>
+      }
+    }
+  }
+</div>
