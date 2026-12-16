@@ -62,13 +62,13 @@ There is no real login. Pick a user from the dropdown.
 | ------ | ------------------------------ | ---------------------------------------------- |
 | GET    | /api/users                     | List mock users                                |
 | GET    | /api/books?search=             | List or search books                           |
-| POST   | /api/books                     | Add a book (librarian)                         |
+| POST   | /api/books/add                 | Add a book (librarian)                         |
 | PUT    | /api/books/:bookId             | Update a book (librarian)                      |
 | DELETE | /api/books/:bookId             | Delete a book with no loan history (librarian) |
 | POST   | /api/loans                     | Borrow a book (member)                         |
 | GET    | /api/loans/my/:userId          | A member's active loans                        |
 | GET    | /api/loans/active?librarianId= | All active loans (librarian)                   |
-| PATCH  | /api/loans/:loanId/return      | Return a loan (its member or a librarian)      |
+| PATCH  | /api/loans/returnbook/:loanId  | Return a loan (its member or a librarian)      |
 
 ## Business rules (enforced by the backend)
 
