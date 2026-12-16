@@ -1,0 +1,113 @@
+<div class="page">
+  <header>
+    <h2 class="title">Manage books</h2>
+    <p class="muted">Add and update your catalogue.</p>
+  </header>
+  @if (message()) {
+    <p class="ok" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="err" role="alert">{{ error() }}</p>
+  }
+  <form
+    #f="ngForm"
+    (ngSubmit)="f.valid && saveBook()"
+    class="card p-5 grid md:grid-cols-3 gap-4"
+    novalidate
+  >
+    <h3 class="text-xl md:col-span-3">{{ editingBookId() ? 'Edit book' : 'Add book' }}</h3>
+    <label
+      >Title<input
+        class="input"
+        name="title"
+        [(ngModel)]="form.title"
+        required
+        pattern=".*\S.*"
+        #t="ngModel"
+      />
+      @if (f.submitted && t.invalid) {
+        <small class="text-red-700">Enter a title.</small>
+      }
+    </label>
+    <label
+      >Author<input
+        class="input"
+        name="author"
+        [(ngModel)]="form.author"
+        required
+        pattern=".*\S.*"
+        #a="ngModel"
+      />
+      @if (f.submitted && a.invalid) {
+        <small class="text-red-700">Enter an author.</small>
+      }
+    </label>
+    <label
+      >Total copies<input
+        class="input"
+        type="number"
+        name="totalCopies"
+        [(ngModel)]="form.totalCopies"
+        required
+        pattern="[1-9][0-9]*"
+        #c="ngModel"
+      />
+      @if (f.submitted && c.invalid) {
+        <small class="text-red-700">Enter a whole number, 1 or more.</small>
+      }
+    </label>
+    <div class="md:col-span-3 flex gap-3">
+      <button class="btn" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : editingBookId() ? 'Update book' : 'Add book' }}
+      </button>
+      @if (editingBookId()) {
+        <button type="button" class="btn-alt" (click)="resetForm()">Cancel</button>
+      }
+    </div>
+  </form>
+  <input
+    type="search"
+    class="input md:max-w-md"
+    placeholder="🔍 Search by title or author"
+    aria-label="Search catalogue"
+    [ngModel]="search()"
+    (ngModelChange)="search.set($event)"
+  />
+  @if (loading()) {
+    <p class="muted">Loading books...</p>
+  } @else {
+    <div class="card overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Total</th>
+            <th>Available</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (book of filteredBooks(); track book.id) {
+            <tr>
+              <td data-label="Title">{{ book.title }}</td>
+              <td data-label="Author">{{ book.author }}</td>
+              <td data-label="Total">{{ book.totalCopies }}</td>
+              <td data-label="Available">{{ book.availableCopies }}</td>
+              <td data-label="Actions">
+                <span class="flex gap-2">
+                  <button class="btn-alt" (click)="editBook(book)">Edit</button>
+                  <button class="btn-alt text-red-700" (click)="deleteBook(book)">Delete</button>
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">No books found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

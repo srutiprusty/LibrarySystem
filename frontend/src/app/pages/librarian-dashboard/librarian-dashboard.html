@@ -1,0 +1,31 @@
+<div class="page">
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="title">Librarian dashboard</h2>
+      <p class="muted">Your collection at a glance.</p>
+    </div>
+    <a routerLink="/manage-books" class="btn inline-flex items-center">Add or edit books</a>
+  </header>
+  @if (error()) {
+    <p class="err" role="alert">{{ error() }}</p>
+  }
+  <dl class="card grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 bg-sand!">
+    <div>
+      <dt>Book titles</dt>
+      <dd class="font-serif text-4xl">{{ books().length }}</dd>
+    </div>
+    <div>
+      <dt>Total copies</dt>
+      <dd class="font-serif text-4xl">{{ getTotalCopies() }}</dd>
+    </div>
+    <div>
+      <dt>Available copies</dt>
+      <dd class="font-serif text-4xl">{{ getAvailableCopies() }}</dd>
+    </div>
+    <div>
+      <dt>Active loans</dt>
+      <dd class="font-serif text-4xl">{{ activeLoans().length }}</dd>
+    </div>
+  </dl>
+  <app-active-loans [embedded]="true" (changed)="loadDashboard()" />
+</div>

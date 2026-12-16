@@ -1,0 +1,36 @@
+<nav class="bg-white border-b border-sand px-4 sm:px-6 py-3">
+  <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-4">
+    <a routerLink="/" class="font-serif text-2xl text-forest mr-auto">LibraryHub</a>
+    @if (userService.selectedUser(); as user) {
+      <button
+        type="button"
+        class="btn-alt md:hidden"
+        [attr.aria-expanded]="open()"
+        (click)="open.set(!open())"
+      >
+        Menu
+      </button>
+      <div class="w-full md:w-auto md:flex items-center gap-4" [class.hidden]="!open()">
+        <div class="flex flex-col md:flex-row gap-1 mb-3 md:mb-0">
+          @for (link of user.role === 'librarian' ? staffLinks : memberLinks; track link.path) {
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="bg-sand"
+              [routerLinkActiveOptions]="{ exact: true }"
+              class="rounded-lg px-3 py-2 font-semibold hover:bg-sand"
+              (click)="open.set(false)"
+              >{{ link.label }}</a
+            >
+          }
+        </div>
+        <select class="input md:w-56" aria-label="Current user" (change)="onUserChange($event)">
+          @for (item of userService.users(); track item.id) {
+            <option [value]="item.id" [selected]="item.id === user.id">
+              {{ item.name }} ({{ item.role }})
+            </option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+</nav>
