@@ -1,3 +1,100 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-paper: #f7f6f1;
+  --color-ink: #1d2a3a;
+  --color-forest: #2f5d46;
+  --color-sand: #ece5d6;
+  --font-sans: 'Source Sans 3', system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+}
+
+body {
+  @apply bg-paper text-ink font-sans;
+}
+h1,
+h2,
+h3 {
+  @apply font-serif;
+}
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-forest;
+}
+
+.page {
+  @apply max-w-6xl mx-auto space-y-6;
+}
+.title {
+  @apply text-3xl sm:text-4xl;
+}
+.muted {
+  @apply text-ink/65;
+}
+.card {
+  @apply bg-white border border-sand rounded-xl shadow-sm;
+}
+.btn,
+.btn-alt {
+  @apply min-h-11 px-5 rounded-lg font-semibold cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed;
+}
+.btn {
+  @apply bg-forest text-white hover:bg-ink disabled:hover:bg-forest;
+}
+.btn-alt {
+  @apply border border-ink/20 bg-white hover:bg-sand;
+}
+.input {
+  @apply w-full min-h-11 bg-white border border-ink/20 rounded-lg px-4;
+}
+.ok,
+.err {
+  @apply rounded-lg p-3;
+}
+.ok {
+  @apply bg-forest/10 text-forest;
+}
+.err {
+  @apply bg-red-50 text-red-800;
+}
+.badge,
+.late {
+  @apply inline-block rounded-full px-3 py-1 text-sm font-semibold;
+}
+.badge {
+  @apply bg-forest/10 text-forest;
+}
+.late {
+  @apply bg-red-100 text-red-800;
+}
+
+.table {
+  @apply w-full text-left;
+}
+.table th,
+.table td {
+  @apply px-4 py-3 border-b border-sand;
+}
+.table th {
+  @apply bg-sand/50 font-semibold;
+}
+@media (max-width: 767px) {
+  .table thead {
+    @apply hidden;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    @apply block;
+  }
+  .table tr {
+    @apply border-b border-sand py-2;
+  }
+  .table td {
+    @apply flex justify-between gap-4 border-0 py-1.5 text-right;
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    @apply font-semibold text-left;
+  }
+}

@@ -38,16 +38,16 @@ const seedDatabase = db.transaction(() => {
     `);
 
     const books = [
-      ["The Alchemist", "Paulo Coelho", 3, 3],
-      ["Atomic Habits", "James Clear", 4, 4],
-      ["The Psychology of Money", "Morgan Housel", 2, 2],
-      ["Ikigai", "Hector Garcia", 3, 3],
-      ["1984", "George Orwell", 1, 1],
-      ["To Kill a Mockingbird", "Harper Lee", 2, 2],
-      ["Clean Code", "Robert C. Martin", 2, 2],
-      ["The Pragmatic Programmer", "Andrew Hunt", 1, 1],
-      ["Deep Work", "Cal Newport", 3, 3],
-      ["Rich Dad Poor Dad", "Robert Kiyosaki", 2, 2],
+      ["The Lantern Orchard", "Mira Voss", 3, 3],
+      ["Small Steps, Long Roads", "Devan Holt", 4, 4],
+      ["The Copper Ledger", "Ines Marlow", 2, 2],
+      ["A Quiet Harbour", "Tobin Ashe", 3, 3],
+      ["The Ninth Window", "Clara Penrose", 1, 1],
+      ["Salt and Paper", "Rohan Vale", 2, 2],
+      ["Gardens of Glass", "Nell Carrow", 2, 2],
+      ["The Mapmaker's Pause", "Idris Fenn", 1, 1],
+      ["Winter Arithmetic", "Sana Orwin", 3, 3],
+      ["Letters to a Lighthouse", "Piers Langley", 2, 2],
     ];
 
     for (const book of books) {
