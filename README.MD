@@ -14,11 +14,20 @@ A small library app where members find, borrow and return books, and librarians 
 
 ## Run locally
 
-Backend (http://localhost:5000):
-env
+```bash
+git clone https://github.com/srutiprusty/LibrarySystem.git
+```
 
+Backend (http://localhost:5000):
+
+# add this credentials in env file inside backend folder
+
+```
 PORT=5000
 DB_PATH=./library.db
+```
+
+terminal -
 
 ```bash
 cd backend
